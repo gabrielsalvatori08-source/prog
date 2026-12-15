@@ -1,0 +1,120 @@
+/* Reset e impostazioni base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b091a;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.45) 0%, transparent 55%),
+        radial-gradient(circle at 50% 90%, rgba(79, 70, 229, 0.35) 0%, #090714 80%),
+        linear-gradient(rgba(139, 92, 246, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 45px 45px, 45px 45px;
+    background-attachment: fixed;
+    color: #e2e8f0;
+    font-family: 'Rajdhani', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 40px 5%; /* Margini laterali ampi per sfruttare lo schermo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Contenitore del form per allineare tutto al centro */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px; /* Avvicina il blocco NOME e il blocco PASSWORD */
+  margin-top: 25px;
+  width: 100%;
+}
+
+/* Etichette NOME e PASSWORD */
+label {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  margin-right: 18px; /* Stacca la scritta dalla barra bianca */
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Barre di inserimento dati (Nome e Password) */
+input[type="text"],
+input[type="password"] {
+  height: 44px; /* Stessa altezza visiva della scritta */
+  width: 280px;
+  padding: 0 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #14102b;
+  background-color: #ffffff;
+  border: 2px solid rgba(168, 85, 247, 0.5);
+  border-radius: 10px;
+  outline: none;
+  vertical-align: middle;
+  /* Rilievo con ombra esterna + leggera luce interna */
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.65),
+    0 0 15px rgba(168, 85, 247, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Effetto quando clicchi dentro la barra per scrivere */
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #a855f7;
+  transform: translateY(-2px);
+  box-shadow: 
+    0 14px 30px rgba(0, 0, 0, 0.75),
+    0 0 22px rgba(168, 85, 247, 0.65);
+}
+
+/* Pulsante ACCEDI con lo stesso rilievo */
+input[type="submit"],
+button {
+  margin-top: 15px;
+  padding: 12px 36px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #14102b;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.65),
+    0 0 15px rgba(59, 130, 246, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="submit"]:hover,
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 14px 30px rgba(0, 0, 0, 0.75),
+    0 0 22px rgba(168, 85, 247, 0.6);
+}
+
+input[type="submit"]:active,
+button:active {
+  transform: translateY(0);
+}
+
+/* Adattamento per schermi piccoli (smartphone/tablet) */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,3 +1,13 @@
+<?php
+session_start();
+session_unset();
+session_destroy();
+// Controlla se il form di login è stato inviato
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['user'])) {
+    // Salva il nome nella sessione in modo sicuro
+    $_SESSION['user'] = htmlspecialchars(trim($_POST['user']), ENT_QUOTES, 'UTF-8');
+}
+?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -9,17 +19,21 @@
 </head>
 <body>
 
-    <a href="log-in.php" class="log-in">
-        <p>log in</p>
-    </a>
+    <?php if (isset($_SESSION['user'])): ?>
+        <!-- Se sei loggato, al posto di "log in" vedi il tuo nome -->
+        <a href="logout.php" class="log-in">
+            <p><?php echo $_SESSION['user']; ?> (Esci)</p>
+        </a>
+    <?php else: ?>
+        <!-- Se NON sei loggato, vedi il pulsante "log in" -->
+        <a href="log-in.php" class="log-in">
+            <p>log in</p>
+        </a>
+    <?php endif; ?>
 
     <header>
         <h1>GAMEINFO</h1>
-        
         <p class="sottotitolo">AGGIORNAMENTI, SCONTI, GUIDE: TUTTO QUELLO DI CUI HAI BISOGNO NEL MONDO DEL GAMING</p>
-        
-
-
     </header>
 
     <main class="container">
@@ -38,12 +52,7 @@
         <div class="card card-notizie">
             <p>ULTIME NOTIZIE</p>
         </div>
-
     </main>
-    
-    <?php
-        // Qui potrai generare dinamicamente i contenuti delle card
-    ?>
 
 </body>
 </html>
